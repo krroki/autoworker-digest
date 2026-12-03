@@ -2558,21 +2558,21 @@
     }
   ],
   "live": {
-    "checkedAt": "2026-12-03T16:30:32+09:00",
-    "totalCount": 33766,
+    "checkedAt": "2026-12-03T17:30:42+09:00",
+    "totalCount": 33752,
     "rooms": {
-      "sashalook": 2541,
+      "sashalook": 2540,
       "lululalalily": 3893,
-      "yunabi": 2413,
+      "yunabi": 2412,
       "hanam-dinosaur": 2417,
-      "woleoknam": 3945,
-      "nyami-naver-clip": 3048,
+      "woleoknam": 3949,
+      "nyami-naver-clip": 3045,
       "keroro-ai": 2626,
-      "devnam-autoworker": 2764,
+      "devnam-autoworker": 2756,
       "caravan-ai": 2014,
-      "eungonju-shorts": 3500,
-      "sidonam-shorts": 2048,
-      "ringbab-link": 2557
+      "eungonju-shorts": 3496,
+      "sidonam-shorts": 2045,
+      "ringbab-link": 2559
     }
   },
   "friendsSummary": {
