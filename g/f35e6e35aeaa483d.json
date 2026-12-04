@@ -3,13 +3,13 @@
   "title": "관찰대상방 인원 현황",
   "modeLabel": "발신 차단",
   "latestDate": "2026-12-04",
-  "capturedAt": "2026-12-04T09:30:33+09:00",
-  "generatedAt": "2026-12-04T09:30:33+09:00",
+  "capturedAt": "2026-12-04T14:15:21+09:00",
+  "generatedAt": "2026-12-04T14:15:21+09:00",
   "summary": {
-    "roomCount": 12,
-    "totalCount": 34188,
-    "totalDelta": 338,
-    "capacity": 48000,
+    "roomCount": 13,
+    "totalCount": 34196,
+    "totalDelta": null,
+    "capacity": 52000,
     "roomCapacity": 4000
   },
   "rooms": [
@@ -2021,6 +2021,27 @@
           "튜브": 1
         }
       }
+    },
+    {
+      "key": "woleoknam-2",
+      "name": "월억남과 쇼츠로 월억까지 2",
+      "shortName": "월억남 2",
+      "capacity": 4000,
+      "currentCount": 8,
+      "delta": null,
+      "history": [
+        {
+          "date": "2026-12-04",
+          "count": 8,
+          "delta": null
+        }
+      ],
+      "friends": {
+        "members": 7,
+        "named": 7,
+        "defaultCount": 0,
+        "counts": {}
+      }
     }
   ],
   "totalHistory": [
@@ -2551,7 +2572,7 @@
     },
     {
       "date": "2026-12-04",
-      "count": 34188,
+      "count": 34196,
       "roomKeys": [
         "sashalook",
         "lululalalily",
@@ -2564,32 +2585,34 @@
         "caravan-ai",
         "eungonju-shorts",
         "sidonam-shorts",
-        "ringbab-link"
+        "ringbab-link",
+        "woleoknam-2"
       ],
-      "delta": 338
+      "delta": null
     }
   ],
   "live": {
-    "checkedAt": "2026-12-04T13:30:20+09:00",
-    "totalCount": 34174,
+    "checkedAt": "2026-12-04T14:15:21+09:00",
+    "totalCount": 34184,
     "rooms": {
-      "sashalook": 2540,
+      "sashalook": 2539,
       "lululalalily": 3895,
       "yunabi": 2411,
       "hanam-dinosaur": 2414,
-      "woleoknam": 3997,
-      "nyami-naver-clip": 3018,
+      "woleoknam": 4001,
+      "nyami-naver-clip": 3017,
       "keroro-ai": 2625,
-      "devnam-autoworker": 3157,
+      "devnam-autoworker": 3158,
       "caravan-ai": 2010,
-      "eungonju-shorts": 3484,
+      "eungonju-shorts": 3483,
       "sidonam-shorts": 2042,
-      "ringbab-link": 2581
+      "ringbab-link": 2581,
+      "woleoknam-2": 8
     }
   },
   "friendsSummary": {
-    "members": 34176,
-    "named": 33769,
+    "members": 34183,
+    "named": 33776,
     "defaultCount": 8753,
     "counts": {
       "춘식이": 2350,
