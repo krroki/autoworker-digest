@@ -2602,12 +2602,12 @@
     }
   ],
   "live": {
-    "checkedAt": "2026-12-04T14:22:49+09:00",
-    "totalCount": 34183,
+    "checkedAt": "2026-12-04T14:30:19+09:00",
+    "totalCount": 34185,
     "rooms": {
       "sashalook": 2539,
       "lululalalily": 3895,
-      "yunabi": 2411,
+      "yunabi": 2412,
       "hanam-dinosaur": 2414,
       "woleoknam": 4001,
       "nyami-naver-clip": 3016,
@@ -2616,7 +2616,7 @@
       "caravan-ai": 2010,
       "eungonju-shorts": 3483,
       "sidonam-shorts": 2042,
-      "ringbab-link": 2581,
+      "ringbab-link": 2582,
       "woleoknam-2": 9
     }
   },
