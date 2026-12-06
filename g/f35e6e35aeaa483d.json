@@ -2647,8 +2647,8 @@
     }
   ],
   "live": {
-    "checkedAt": "2026-12-06T12:30:07+09:00",
-    "totalCount": 34463,
+    "checkedAt": "2026-12-06T13:30:07+09:00",
+    "totalCount": 34475,
     "rooms": {
       "sashalook": 2529,
       "lululalalily": 3894,
@@ -2659,10 +2659,10 @@
       "keroro-ai": 2624,
       "devnam-autoworker": 3183,
       "caravan-ai": 2002,
-      "eungonju-shorts": 3478,
-      "sidonam-shorts": 2035,
+      "eungonju-shorts": 3480,
+      "sidonam-shorts": 2034,
       "ringbab-link": 2634,
-      "woleoknam-2": 272
+      "woleoknam-2": 283
     }
   },
   "friendsSummary": {
