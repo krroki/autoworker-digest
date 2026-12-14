@@ -2792,25 +2792,6 @@
       "delta": -43
     }
   ],
-  "live": {
-    "checkedAt": "2026-12-14T18:30:07+09:00",
-    "totalCount": 35626,
-    "rooms": {
-      "sashalook": 2493,
-      "lululalalily": 3820,
-      "yunabi": 2396,
-      "hanam-dinosaur": 2352,
-      "woleoknam": 3731,
-      "nyami-naver-clip": 2855,
-      "keroro-ai": 2591,
-      "devnam-autoworker": 3056,
-      "caravan-ai": 1948,
-      "eungonju-shorts": 3389,
-      "sidonam-shorts": 1978,
-      "ringbab-link": 2719,
-      "woleoknam-2": 2298
-    }
-  },
   "friendsSummary": {
     "members": 35648,
     "named": 35253,
