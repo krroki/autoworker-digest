@@ -2894,7 +2894,7 @@
     }
   ],
   "live": {
-    "checkedAt": "2026-12-19T03:30:06+09:00",
+    "checkedAt": "2026-12-19T04:30:06+09:00",
     "totalCount": 36177,
     "rooms": {
       "sashalook": 2463,
@@ -2907,8 +2907,8 @@
       "devnam-autoworker": 3006,
       "caravan-ai": 1911,
       "eungonju-shorts": 3635,
-      "sidonam-shorts": 1959,
-      "ringbab-link": 3330,
+      "sidonam-shorts": 1958,
+      "ringbab-link": 3331,
       "woleoknam-2": 2236,
       "amor-cheonsanggye": 10
     }
