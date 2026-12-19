@@ -3,13 +3,13 @@
   "title": "관찰대상방 인원 현황",
   "modeLabel": "발신 차단",
   "latestDate": "2026-12-19",
-  "capturedAt": "2026-12-19T14:30:06+09:00",
-  "generatedAt": "2026-12-19T14:30:06+09:00",
+  "capturedAt": "2026-12-19T18:50:53+09:00",
+  "generatedAt": "2026-12-19T18:50:53+09:00",
   "summary": {
-    "roomCount": 14,
-    "totalCount": 36226,
-    "totalDelta": 151,
-    "capacity": 56000,
+    "roomCount": 15,
+    "totalCount": 36232,
+    "totalDelta": null,
+    "capacity": 60000,
     "roomCapacity": 4000
   },
   "rooms": [
@@ -2311,6 +2311,28 @@
         "defaultCount": 0,
         "counts": {}
       }
+    },
+    {
+      "key": "minidangwoong-politics",
+      "name": "민이당웅과 정치 유튜브로 연금 벌기",
+      "shortName": "민이당웅",
+      "capacity": 4000,
+      "currentCount": 6,
+      "delta": null,
+      "history": [
+        {
+          "date": "2026-12-19",
+          "count": 6,
+          "delta": null
+        }
+      ],
+      "avatar": "data:image/jpeg;base64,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",
+      "friends": {
+        "members": 5,
+        "named": 5,
+        "defaultCount": 0,
+        "counts": {}
+      }
     }
   ],
   "totalHistory": [
@@ -2886,7 +2908,7 @@
     },
     {
       "date": "2026-12-19",
-      "count": 36226,
+      "count": 36232,
       "roomKeys": [
         "sashalook",
         "lululalalily",
@@ -2901,34 +2923,36 @@
         "sidonam-shorts",
         "ringbab-link",
         "woleoknam-2",
-        "amor-cheonsanggye"
+        "amor-cheonsanggye",
+        "minidangwoong-politics"
       ],
-      "delta": 151
+      "delta": null
     }
   ],
   "live": {
-    "checkedAt": "2026-12-19T18:30:06+09:00",
-    "totalCount": 36273,
+    "checkedAt": "2026-12-19T18:50:53+09:00",
+    "totalCount": 36285,
     "rooms": {
-      "sashalook": 2463,
-      "lululalalily": 3791,
-      "yunabi": 2396,
+      "sashalook": 2462,
+      "lululalalily": 3789,
+      "yunabi": 2395,
       "hanam-dinosaur": 2322,
-      "woleoknam": 3679,
-      "nyami-naver-clip": 2877,
+      "woleoknam": 3676,
+      "nyami-naver-clip": 2878,
       "keroro-ai": 2562,
       "devnam-autoworker": 3005,
-      "caravan-ai": 1911,
-      "eungonju-shorts": 3611,
+      "caravan-ai": 1910,
+      "eungonju-shorts": 3609,
       "sidonam-shorts": 1957,
-      "ringbab-link": 3434,
-      "woleoknam-2": 2255,
-      "amor-cheonsanggye": 10
+      "ringbab-link": 3440,
+      "woleoknam-2": 2264,
+      "amor-cheonsanggye": 10,
+      "minidangwoong-politics": 6
     }
   },
   "friendsSummary": {
-    "members": 36212,
-    "named": 35822,
+    "members": 36217,
+    "named": 35827,
     "defaultCount": 9184,
     "counts": {
       "춘식이": 2455,
