@@ -3,13 +3,13 @@
   "title": "관찰대상방 인원 현황",
   "modeLabel": "발신 차단",
   "latestDate": "2026-12-26",
-  "capturedAt": "2026-12-26T09:30:07+09:00",
-  "generatedAt": "2026-12-26T09:30:07+09:00",
+  "capturedAt": "2026-12-26T19:06:18+09:00",
+  "generatedAt": "2026-12-26T19:06:18+09:00",
   "summary": {
-    "roomCount": 15,
-    "totalCount": 37400,
-    "totalDelta": -23,
-    "capacity": 60000,
+    "roomCount": 16,
+    "totalCount": 37593,
+    "totalDelta": null,
+    "capacity": 64000,
     "roomCapacity": 4000
   },
   "rooms": [
@@ -2455,6 +2455,35 @@
           "춘식이": 1
         }
       }
+    },
+    {
+      "key": "dungdung-movie",
+      "name": "둥둥아빠와 영화 유튜브로 월급 벌기",
+      "shortName": "둥둥아빠",
+      "capacity": 4000,
+      "currentCount": 193,
+      "delta": null,
+      "history": [
+        {
+          "date": "2026-12-26",
+          "count": 193,
+          "delta": null
+        }
+      ],
+      "avatar": "data:image/jpeg;base64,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",
+      "friends": {
+        "members": 192,
+        "named": 192,
+        "defaultCount": 19,
+        "counts": {
+          "춘식이": 6,
+          "어피치": 5,
+          "죠르디": 4,
+          "라이언": 2,
+          "스카피": 1,
+          "프렌즈": 1
+        }
+      }
     }
   ],
   "totalHistory": [
@@ -3051,7 +3080,7 @@
     },
     {
       "date": "2026-12-26",
-      "count": 37400,
+      "count": 37593,
       "roomKeys": [
         "sashalook",
         "lululalalily",
@@ -3067,14 +3096,15 @@
         "ringbab-link",
         "woleoknam-2",
         "amor-cheonsanggye",
-        "minidangwoong-politics"
+        "minidangwoong-politics",
+        "dungdung-movie"
       ],
-      "delta": -23
+      "delta": null
     }
   ],
   "live": {
-    "checkedAt": "2026-12-26T18:30:07+09:00",
-    "totalCount": 37407,
+    "checkedAt": "2026-12-26T19:06:18+09:00",
+    "totalCount": 37603,
     "rooms": {
       "sashalook": 2435,
       "lululalalily": 3765,
@@ -3084,26 +3114,27 @@
       "nyami-naver-clip": 2891,
       "keroro-ai": 2536,
       "devnam-autoworker": 2956,
-      "caravan-ai": 1881,
+      "caravan-ai": 1882,
       "eungonju-shorts": 3481,
       "sidonam-shorts": 1925,
       "ringbab-link": 3819,
       "woleoknam-2": 2258,
       "amor-cheonsanggye": 1107,
-      "minidangwoong-politics": 78
+      "minidangwoong-politics": 80,
+      "dungdung-movie": 193
     }
   },
   "friendsSummary": {
-    "members": 37385,
-    "named": 37011,
-    "defaultCount": 8824,
+    "members": 37577,
+    "named": 37203,
+    "defaultCount": 8843,
     "counts": {
-      "춘식이": 2406,
-      "라이언": 1858,
-      "어피치": 1693,
-      "죠르디": 1000,
-      "프렌즈": 843,
-      "스카피": 556,
+      "춘식이": 2412,
+      "라이언": 1860,
+      "어피치": 1698,
+      "죠르디": 1004,
+      "프렌즈": 844,
+      "스카피": 557,
       "앙몬드": 345,
       "튜브": 34,
       "네오": 27,
