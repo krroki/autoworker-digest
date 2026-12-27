@@ -3129,10 +3129,10 @@
     }
   ],
   "live": {
-    "checkedAt": "2026-12-28T02:30:08+09:00",
-    "totalCount": 38878,
+    "checkedAt": "2026-12-28T03:30:07+09:00",
+    "totalCount": 38882,
     "rooms": {
-      "sashalook": 2427,
+      "sashalook": 2426,
       "lululalalily": 3745,
       "yunabi": 2346,
       "hanam-dinosaur": 2296,
@@ -3141,13 +3141,13 @@
       "keroro-ai": 2532,
       "devnam-autoworker": 2944,
       "caravan-ai": 1881,
-      "eungonju-shorts": 3486,
+      "eungonju-shorts": 3489,
       "sidonam-shorts": 1922,
       "ringbab-link": 3818,
       "woleoknam-2": 2243,
       "amor-cheonsanggye": 1108,
-      "minidangwoong-politics": 112,
-      "dungdung-movie": 1503
+      "minidangwoong-politics": 113,
+      "dungdung-movie": 1504
     }
   },
   "friendsSummary": {
