@@ -436,6 +436,9 @@ async function sha256hex(text) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// 강의 기록 탭(lecturelog.js · #1602)은 이 묶음 밖에서 돈다 — 저장할 때 같은 비밀번호를 확인하고 같은 알림을 쓰도록 이것만 넘긴다.
+window.talkLock = Object.freeze({ SALT, HASH, sha256hex, toast });
+
 function alreadyUnlocked() {
   // localStorage 를 못 읽는 브라우저(사생활 보호 모드 등)에서는 다시 묻는다 — 잠금이 풀린 채로 넘어가지 않는다.
   try { return Number(localStorage.getItem(LOCK_KEY) || 0) > Date.now(); } catch (err) { return false; }
@@ -1748,6 +1751,9 @@ setupGate();
 (() => {
   const API = 'https://courseops-live.yoorang.kr/live/lecture-log';
   const PW_KEY = 'dihacle-lecture-log/pw';
+  // talk.js 는 묶음(IIFE) 안이라 SALT·HASH·toast 가 전역이 아니다 — talk.js 가 넘긴 것만 쓴다(없으면 페이지 조립 결함).
+  if (!window.talkLock) throw new Error('lecturelog: talk.js 가 talkLock 을 넘기지 않았어요(스크립트 순서·조립 확인)');
+  const { SALT, HASH, sha256hex, toast } = window.talkLock;
   const PREMIUM = ['프리미엄', '프리미엄반', '마스터반', '끝장반', '천상계반', '멱살반', '챌린지방'];
   const PREMIUM_WORD = /프반|프리미엄|마스터반|멱살반|끝장반|천상계반/;
   const q = id => document.getElementById(id);
