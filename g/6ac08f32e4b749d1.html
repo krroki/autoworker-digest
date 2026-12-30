@@ -1739,4 +1739,197 @@ async function start() {
 
 setupGate();
 })();
-</script><script id="lecture-log">/*__LECTURE_LOG_JS__*/</script></body></html>
+</script><script id="lecture-log">/* «강의 기록» 탭(#1602 · 2026-12-30).
+ * 줌 링크가 공유된 메시지 하나 = 강의 한 번. 표의 앞 칸(날짜·강사·강의·기수·제목·톡방·반)은 이 페이지가 이미 가진
+ * data.links(줌 링크)·data.messages(공유 원문)·data.coverage(방 이름)에서 만든다. 뒤 세 칸(비메오·카페·완료)만
+ * courseops-live 의 /live/lecture-log 에 저장한다(쓰기 = 페이지 비밀번호).
+ * 같은 강의(과정) · 같은 날짜 · 같은 회의 번호는 한 줄로 묶는다(학생이 다시 올린 것 · 공지방+사담방 동시 공유).
+ */
+(() => {
+  const API = 'https://courseops-live.yoorang.kr/live/lecture-log';
+  const PW_KEY = 'dihacle-lecture-log/pw';
+  const PREMIUM = ['프리미엄', '프리미엄반', '마스터반', '끝장반', '천상계반', '멱살반', '챌린지방'];
+  const PREMIUM_WORD = /프반|프리미엄|마스터반|멱살반|끝장반|천상계반/;
+  const q = id => document.getElementById(id);
+  const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  let rows = null, edits = {}, loadProblem = '', course = '', query = '', hideDone = false, started = false;
+
+  /* ── 방 이름 → 강의명 · 기수 · 강사 ───────────────────────────── */
+  const roomKind = room => (room.match(/^\(([^)]+)\)/) || [])[1] || '';
+  const stripKind = room => room.replace(/^\([^)]+\)\s*/, '').trim();
+  const isTag = s => /기|통합방/.test(s);
+  function baseName(name) {
+    const head = name.match(/^\[([^\]]+)\]/);
+    if (head) return head[1].trim();
+    return name.replace(/\s*\d+\s*기.*$/, '').replace(/\s*[\[(].*$/, '').trim();
+  }
+  function ownTeacher(name) {
+    const tags = [...name.matchAll(/[\[(]([^\])]+)[\])]/g)].map(m => m[1].trim()).filter(t => !isTag(t));
+    if (name.match(/^\[/)) tags.shift();                 // 앞 [강의명] 은 강사가 아니다
+    if (tags.length) return tags.at(-1);
+    const tail = name.match(/\d+\s*기\s+([^\s\[\]()]+)$/); // «[쇼츠투벤츠] 5기 룰루랄라릴리» 꼴
+    return tail && !isTag(tail[1]) ? tail[1] : '';
+  }
+  const flat = s => s.replace(/\s+/g, '');
+  const teacherBook = (() => {
+    const names = new Set([...data.coverage.map(c => stripKind(c.room)), ...data.courses]);
+    const book = [];
+    names.forEach(n => { const t = ownTeacher(n); if (t) book.push([flat(baseName(n)), t]); });
+    return book;
+  })();
+  function teacherOf(courseName) {
+    const own = ownTeacher(courseName);
+    if (own) return own;
+    const base = flat(baseName(courseName));
+    const hit = teacherBook.find(([b]) => b && (b.startsWith(base) || base.startsWith(b)));
+    return hit ? hit[1] : '';
+  }
+  const cohortOf = name => (name.match(/(\d+)\s*기(?!\s*통합)/) || [])[1] || '';
+
+  /* ── 공유 원문 → 강의 제목 ─────────────────────────────────── */
+  const NOISE = [/^@all\b/i, /^zoom\s*회의\s*참가/i, /회의\s*참가$/, /^회의\s*ID/i, /^암호/, /^비밀번호\s*[:：]/, /^원탭\s*모바일/, /^\+\d/, /^회의\s*채팅\s*링크/, /^참가\s*및\s*노트/, /^-{2,}$/, /^위치에\s*따라/, /^미국|^한국\s*\(/, /^ID\s*[:：]/, /^Meeting ID/i, /^Passcode/i, /\+\d[\d\s]{6,}/, /^•/, /초대합니다\.?$/, /^시간\s*[:：]/, /^Join Zoom/i, /^[\d\s\-#*,]+$/, /^현지\s*번호/, /^SIP/i, /^H\.32/i, /^[─━=\-_~·.\s]+$/];
+  function titleOf(text) {
+    const lines = String(text || '').split('\n').map(l => l.replace(/https?:\/\/\S+/g, '').replace(/@all/gi, '').trim())
+      .filter(l => l && !NOISE.some(r => r.test(l)));
+    const topic = String(text || '').match(/^\s*주제\s*[:：]\s*(.+)$/m);   // 줌 «초대» 꼴은 주제 줄이 제목이다
+    if (topic) return topic[1].trim();
+    return lines.slice(0, 2).join(' · ');
+  }
+
+  /* ── 줄 만들기 ────────────────────────────────────────────── */
+  function build() {
+    const groups = new Map();
+    data.links.forEach(link => {
+      const id = (link.url.match(/zoom\.us\/j\/(\d{9,12})/) || [])[1];
+      if (link.kind !== 'Zoom' || !id) return;
+      (link.messageIndices || []).forEach(i => {
+        const m = data.messages[i];
+        if (!m) return;
+        const day = m.date.slice(0, 10);
+        const key = `${day}:${id}:${m.course}`.replace(/[^0-9A-Za-z가-힣_\-:.\[\]()~ ]/g, '').slice(0, 160);
+        let g = groups.get(key);
+        if (!g) groups.set(key, g = { key, id, day, course: m.course, first: m, messages: [], rooms: new Set() });
+        if (m.date < g.first.date) g.first = m;
+        g.messages.push(m);
+        g.rooms.add(m.room);
+      });
+    });
+    return [...groups.values()].map(g => {
+      const rooms = [...g.rooms].sort();
+      const kinds = rooms.map(roomKind);
+      // 제목 = 가장 먼저 올린 글에서. 그 글이 링크·줌 안내뿐이면 같은 날 다시 올린 글 중 제목이 있는 가장 이른 글에서.
+      const named = g.messages.slice().sort((x, y) => x.date.localeCompare(y.date)).find(x => titleOf(x.text));
+      const source = named || g.first;
+      const title = titleOf(source.text);
+      const premium = kinds.filter(k => PREMIUM.includes(k)).length, general = kinds.length - premium;
+      const level = PREMIUM_WORD.test(title) || (premium && !general) ? '프반' : premium && general ? '공통' : '일반반';
+      const d = new Date(g.day.replaceAll('.', '-') + 'T12:00:00+09:00');
+      return {
+        key: g.key, date: g.first.date, dayLabel: `${g.day.slice(2)} (${WEEK[d.getUTCDay()]})`, time: g.first.date.slice(11),
+        teacher: teacherOf(g.course), name: baseName(g.course), cohort: cohortOf(g.course), course: g.course,
+        title, text: source.text, sender: source.sender, sentAt: source.date, rooms, level,
+      };
+    }).sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  /* ── 저장 ─────────────────────────────────────────────────── */
+  async function loadEdits() {
+    try {
+      const res = await fetch(API + '/state', { cache: 'no-store' });
+      if (!res.ok) throw new Error('저장 서버 응답 ' + res.status);
+      edits = (await res.json()).rows || {};
+      loadProblem = '';
+    } catch (err) {
+      loadProblem = '저장된 체크를 못 불러왔어요(' + err.message + '). 지금 넣는 값은 저장되지 않을 수 있어요.';
+    }
+  }
+  async function password() {
+    let pw = '';
+    try { pw = localStorage.getItem(PW_KEY) || ''; } catch (err) { pw = ''; }
+    if (pw) return pw;
+    pw = window.prompt('저장하려면 이 페이지 비밀번호를 한 번 넣어 주세요') || '';
+    if (!pw) throw new Error('비밀번호를 넣지 않아 저장하지 않았어요');
+    if (await sha256hex(pw + SALT) !== HASH) throw new Error('비밀번호가 맞지 않아요');
+    try { localStorage.setItem(PW_KEY, pw); } catch (err) { /* 저장 못 하면 다음에 다시 묻는다 */ }
+    return pw;
+  }
+  async function save(key, field, value, cell) {
+    cell.classList.remove('ll-bad'); cell.classList.add('ll-saving');
+    try {
+      const pw = await password();
+      const res = await fetch(API + '/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, field, value, password: pw }) });
+      const body = await res.json().catch(() => ({}));
+      if (res.status === 401) { try { localStorage.removeItem(PW_KEY); } catch (err) { /* 없음 */ } }
+      if (!res.ok || !body.ok) throw new Error(body.error || ('저장 서버 응답 ' + res.status));
+      edits[key] = body.row;
+      toast('저장했어요');
+      return true;
+    } catch (err) {
+      cell.classList.add('ll-bad');
+      toast('저장 못 했어요 · ' + err.message);
+      return false;
+    } finally {
+      cell.classList.remove('ll-saving');
+    }
+  }
+
+  /* ── 그리기 ───────────────────────────────────────────────── */
+  const linkCell = (r, field, label) => {
+    const v = (edits[r.key] || {})[field] || '';
+    return `<div class="ll-link" data-cell="${field}">${v ? `<a href="${h(v)}" target="_blank" rel="noopener">열기</a>` : ''}<input type="url" inputmode="url" placeholder="링크 붙여넣기" value="${h(v)}" data-key="${h(r.key)}" data-field="${field}" aria-label="${label}"></div>`;
+  };
+  function visible() {
+    return rows.filter(r => (!course || r.course === course) && (!hideDone || !(edits[r.key] || {}).done)
+      && (!query || [r.teacher, r.course, r.title, r.text, r.rooms.join(' ')].join(' ').toLowerCase().includes(query)));
+  }
+  function draw() {
+    const list = visible();
+    const done = rows.filter(r => (edits[r.key] || {}).done).length;
+    q('ll-head').textContent = `강의 ${list.length}개` + (course || query || hideDone ? ` (전체 ${rows.length}개)` : '') + ` · 완료 ${done}개`;
+    q('ll-problem').hidden = !loadProblem; q('ll-problem').textContent = loadProblem;
+    q('ll-body').innerHTML = list.length ? list.map(r => {
+      const e = edits[r.key] || {};
+      return `<tr class="${e.done ? 'll-done' : ''}">
+<td class="ll-date" data-label="날짜"><div><b>${h(r.dayLabel)}</b><small>${h(r.time)}</small></div></td>
+<td class="ll-nw" data-label="강사명">${r.teacher ? h(r.teacher) : '<span class="ll-none">확인 안 됨</span>'}</td>
+<td class="ll-nw" data-label="강의명">${h(r.name)}</td>
+<td class="ll-nw" data-label="기수">${r.cohort ? h(r.cohort) + '기' : ''}</td>
+<td class="ll-title" data-label="강의 제목"><details><summary>${r.title ? h(r.title) : '<span class="ll-none">제목 없이 링크만 올림</span>'}</summary><pre>${h(r.sender)} · ${h(r.sentAt)}\n${h(r.text)}</pre></details></td>
+<td class="ll-rooms" data-label="공유된 톡방"><div>${r.rooms.map(x => `<span title="${h(x)}">${h(roomKind(x) || stripKind(x))}</span>`).join('')}</div></td>
+<td data-label="일반반/프반"><span class="ll-level ll-${r.level === '프반' ? 'p' : r.level === '공통' ? 'c' : 'g'}">${h(r.level)}</span></td>
+<td data-label="비메오 링크">${linkCell(r, 'vimeo', '비메오 링크')}</td>
+<td data-label="카페 업로드 링크">${linkCell(r, 'cafe', '카페 글 링크')}</td>
+<td class="ll-check" data-label="완료" data-cell="done"><input type="checkbox" ${e.done ? 'checked' : ''} data-key="${h(r.key)}" data-field="done" aria-label="완료"></td>
+</tr>`;
+    }).join('') : '<tr><td colspan="10" class="ll-empty">조건에 맞는 강의가 없어요</td></tr>';
+  }
+
+  async function show() {
+    if (!started) {
+      started = true;
+      rows = build();
+      const courses = [...new Set(rows.map(r => r.course))].sort();
+      q('ll-course').innerHTML = '<option value="">전체 강의</option>' + courses.map(c => `<option value="${h(c)}">${h(c)}</option>`).join('');
+      q('ll-course').onchange = ev => { course = ev.target.value; draw(); };
+      q('ll-search').oninput = ev => { query = ev.target.value.trim().toLowerCase(); draw(); };
+      q('ll-hidedone').onchange = ev => { hideDone = ev.target.checked; draw(); };
+      q('ll-body').addEventListener('change', async ev => {
+        const input = ev.target.closest('input[data-field]');
+        if (!input) return;
+        const { key, field } = input.dataset;
+        const cell = input.closest('[data-cell]');
+        const value = field === 'done' ? input.checked : input.value.trim();
+        const ok = await save(key, field, value, cell);
+        if (!ok) { if (field === 'done') input.checked = !value; return; }
+        draw();
+      });
+      draw();   // 표는 바로 그린다 — 저장된 체크는 받아 오는 대로 다시 그린다
+    }
+    await loadEdits();
+    draw();
+  }
+  window.lectureLogShow = show;
+})();
+</script></body></html>
