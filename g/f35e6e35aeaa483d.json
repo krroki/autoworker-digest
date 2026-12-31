@@ -3268,6 +3268,29 @@
       "delta": 336
     }
   ],
+  "live": {
+    "checkedAt": "2026-12-31T14:30:08+09:00",
+    "totalCount": 39672,
+    "rooms": {
+      "sashalook": 2399,
+      "lululalalily": 4003,
+      "yunabi": 2335,
+      "hanam-dinosaur": 2280,
+      "woleoknam": 3608,
+      "nyami-naver-clip": 2869,
+      "keroro-ai": 2511,
+      "devnam-autoworker": 2909,
+      "caravan-ai": 1858,
+      "eungonju-shorts": 3455,
+      "sidonam-shorts": 1902,
+      "ringbab-link": 3794,
+      "woleoknam-2": 2216,
+      "amor-cheonsanggye": 1107,
+      "minidangwoong-politics": 461,
+      "dungdung-movie": 1956,
+      "ellib-yen": 9
+    }
+  },
   "friendsSummary": {
     "members": 39622,
     "named": 39254,
